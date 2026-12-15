@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framewise — Every frame matters</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Framewise Studio — local, dependency-free visual system */
+:root{--bg:#f1f5f9;--panel:#fff;--line:#dce4ef;--fg:#17243b;--mut:#52647b;--acc:#155eef;--accent-soft:#e8efff;--nav:#102039;--nav-text:#b9c9df;--shadow:0 4px 18px #233d6010;--field:#f8fafc;--good:#087f70;--danger:#b42335;--radius:16px;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;padding-left:244px;background:var(--bg);color:var(--fg);font:14px/1.55 'Segoe UI',system-ui,sans-serif}button,input,select,textarea{font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:36px}button{cursor:pointer;font-weight:600;transition:background .15s,border .15s,box-shadow .15s}button:hover{background:var(--accent-soft);border-color:var(--acc)}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid #609aff;outline-offset:2px}button.primary,#upload,#generate,#download,#compare{background:var(--acc);border-color:var(--acc);color:white;box-shadow:0 3px 8px #155eef24}button.primary:hover,#upload:hover,#generate:hover,#download:hover,#compare:hover{filter:brightness(1.12)}
+#nav{position:fixed;inset:0 auto 0 0;width:244px;background:var(--nav);color:#fff;padding:26px 16px 18px;overflow:auto;display:flex;flex-direction:column;gap:3px;z-index:5}#nav h2{margin:0;font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}#nav h2 .brandmark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#2878ff;color:#fff;font-size:22px}#nav small{color:#a8bedb;margin:2px 0 14px 46px;font-size:11px}#nav label{color:#8ba3c5;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:18px 10px 3px}#nav button{display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:1px solid transparent;color:var(--nav-text);width:100%;padding:10px 12px;font-size:13px;min-height:42px}#nav button svg{width:18px;height:18px;flex:none}#nav button:hover{background:#ffffff10;color:white}#nav button.active{background:#25497d;color:#fff;border-color:#4d77b1;box-shadow:inset 3px 0 #70a9ff}#nav #theme{margin-top:auto;border-color:#ffffff23}#nav .nav-foot{font-size:10px;color:#8ba3c5;margin:12px 10px 0;letter-spacing:.7px}
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:4;height:62px}#topbar .crumb{color:var(--mut);font-size:12px}#topbar .crumb b{color:var(--fg);margin-left:8px}#topbar .live{font-size:11px;color:var(--good);font-weight:700;background:var(--accent-soft);padding:6px 11px;border-radius:20px;white-space:nowrap}#toast{display:none;padding:10px 24px;color:var(--danger)}#toast:not(:empty){display:block}#page{padding:28px 32px 40px;max-width:1600px;margin:auto}h1{font-size:30px;letter-spacing:-1.2px;line-height:1.2;margin:0 0 7px}h3{font-size:16px;letter-spacing:-.2px;margin:0 0 10px}p{margin:8px 0 12px}.muted{color:var(--mut)}.eyebrow{color:var(--acc);font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:1.7px;margin-bottom:8px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}.page-head p{margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:var(--shadow);min-width:0}.cards .panel{margin:0}.metric{font-size:34px;line-height:1.15;font-weight:750;letter-spacing:-1.5px;margin-top:12px;font-variant-numeric:tabular-nums}.stat-card{position:relative;overflow:hidden}.stat-card:before{content:'';display:block;width:35px;height:4px;border-radius:4px;background:var(--stat,var(--acc));margin-bottom:12px}.stat-card .muted{font-weight:600;font-size:12px}.hero{background:linear-gradient(110deg,#122b54,#194c91);color:#fff;border:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;margin:0 0 20px;box-shadow:0 8px 24px #173e7020}.hero h2{font-size:23px;margin:0 0 5px;letter-spacing:-.6px}.hero p{color:#d4e4ff;margin:0}.hero button{background:#fff;color:#174582;border:0;white-space:nowrap}.bar{height:9px;border-radius:10px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;border-radius:10px}.label-row{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:12px;margin:12px 0;font-size:12px}.label-row strong{text-transform:capitalize}.label-row span:last-child{text-align:right;color:var(--mut)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}.section-head h3{margin:0}.episode-card img{border-radius:10px;background:#101827}.episode-card button{width:100%;background:var(--accent-soft);color:var(--acc);margin-top:8px}.status-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;background:var(--accent-soft);color:var(--acc);font-size:11px;font-weight:700}.status-pill.done{color:var(--good);background:#0db89a18}.status-pill.in_progress{color:#a66a00;background:#f59e0b20}#filter{width:min(100%,360px);margin-bottom:16px}
+header{display:flex;gap:8px;align-items:center;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:62px;z-index:3}header #pname{font-size:12px;max-width:160px;line-height:1.3}header input[type=text]{flex:1;min-width:160px;max-width:420px}header #who{font-size:11px;color:var(--mut);white-space:nowrap}header button{padding:7px 10px}#wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:16px;padding:18px;align-items:start}#wrap section,#wrap aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}#wrap aside{overflow:auto}#videos{display:flex;background:#0b1424;border-radius:10px;overflow:hidden;position:relative;justify-content:center}#videos video.main{display:block;width:100%;max-height:45vh;min-height:150px;object-fit:contain}#side{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}#side:empty{display:none}#side video{width:100%;max-height:150px;object-fit:contain;background:#0b1424;border-radius:8px}.cap{font-size:11px;color:var(--mut);font-weight:600}.studio-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-bottom:10px}.studio-label span:last-child{letter-spacing:0;text-transform:none;color:var(--good)}#readout{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--mut);margin:9px 0;background:var(--field);border:1px solid var(--line);padding:9px;border-radius:8px}#readout b{color:var(--fg)}#transport{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 14px}#transport button{font-size:11px;min-height:32px;padding:6px 8px}#transport button:first-child{background:var(--acc);color:#fff;border-color:var(--acc)}#timeline{width:100%;display:block;background:#111c2d;border:1px solid #26384e;border-radius:9px;cursor:crosshair}#palette{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}.chip{padding:6px 10px;border-radius:8px;border:2px solid transparent;cursor:pointer;user-select:none;color:#101827;font-size:12px;font-weight:700;min-height:32px}.chip.on{border-color:#fff;outline:2px solid var(--acc);outline-offset:1px}.timeline-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--mut);margin-bottom:7px}.timeline-title strong{color:var(--fg)}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{color:var(--mut);font-weight:650;font-size:10px;text-transform:uppercase;letter-spacing:.4px}tr.sel{background:var(--accent-soft)}td input[type=text]{width:100%;min-width:65px;padding:5px;font-size:11px;min-height:28px;margin:2px 0}td select,td button{font-size:11px;min-height:28px;padding:4px;max-width:85px}td input[type=checkbox]{min-height:0;accent-color:var(--acc)}#inspector .panel{padding:12px;box-shadow:none;background:var(--field)}#errors{color:var(--danger);font-size:12px;white-space:pre-wrap}#help{color:var(--mut);font-size:11px;line-height:1.8}kbd{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:1px 4px;font-size:10px}.dirty:after{content:' •';color:#ffc66b}pre{white-space:pre-wrap;overflow:auto;max-height:420px;background:#101e34;color:#b9d7ff;border-radius:10px;padding:16px;font:12px/1.65 ui-monospace,Consolas,monospace}pre:empty{display:none}.hidden{display:none!important}.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.score{background:var(--field);border:1px solid var(--line);padding:14px;border-radius:10px}.score strong{display:block;font-size:24px;letter-spacing:-.6px}.score span{font-size:11px;color:var(--mut)}.proposal-episode{padding:18px 0;border-bottom:1px solid var(--line)}.proposal-episode:last-child{border-bottom:0}.proposal-episode table{margin-bottom:12px}.upload-area{border:2px dashed var(--line);border-radius:14px;padding:24px;background:var(--field);margin:16px 0}.upload-area input{max-width:100%}.dark{--bg:#0b1322;--panel:#142136;--line:#2a3c56;--fg:#edf4ff;--mut:#a6b8d0;--acc:#3479f5;--accent-soft:#203c66;--nav:#0a1220;--nav-text:#c0cee3;--field:#101c2e;--shadow:0 4px 18px #0002;--good:#63d6bf;--danger:#ff9da6;color-scheme:dark}.dark .status-pill.in_progress{color:#ffd17a}.dark .episode-card button{color:#b9d7ff}
+@media(max-width:1200px){#wrap{grid-template-columns:minmax(0,1fr) 310px}body{padding-left:210px}#nav{width:210px}#page{padding:24px}header #pname{display:none}}@media(max-width:980px){#wrap{grid-template-columns:1fr}#wrap aside{overflow:auto}#side{grid-template-columns:repeat(auto-fit,minmax(150px,220px))}#videos video.main{max-height:44vh}}@media(max-width:650px){body{padding-left:0;padding-top:0}#nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:12px;gap:4px}#nav h2{width:100%}#nav small,#nav label,#nav .nav-foot{display:none}#nav button{width:auto;font-size:11px;min-height:32px;padding:5px 8px}#nav button svg{width:14px}#nav #theme{margin-top:0}#topbar{position:static;padding:10px 14px;height:auto}header{top:0;position:static}#page{padding:16px}#wrap{padding:10px}.page-head,.hero{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:26px}.label-row{grid-template-columns:75px 1fr 45px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#errors.saved{color:var(--good);font-weight:650;padding:7px 0}#wrap aside table{min-width:320px}#wrap aside{scrollbar-width:thin}#help{border-top:1px solid var(--line);padding-top:10px}#palette button{line-height:1.2}#page .cards{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+</style>
+</head>
+<body><nav id="nav"><h2><span class="brandmark">◈</span>Framewise</h2><small>Every frame matters.</small><label>Workspace</label><button data-page="Overview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</button><button data-page="Episodes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>Episodes</button><button data-page="Studio"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M8 14v6m8-6v6"/></svg>Annotation Studio</button><button data-page="Proposals"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>Action Proposals</button><label>Data management</label><button data-page="Import"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>Import Dataset</button><label>Quality assurance</label><button data-page="Agreement"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Agreement Analytics</button><label>Output</label><button data-page="Export"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Export Center</button><label>System</label><button data-page="Shortcuts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h2m2 0h2m2 0h2m2 0h1M6 13h2m2 0h2m2 0h2m2 0h1M8 16h8"/></svg>Keyboard Shortcuts</button><button id="theme">◐ Theme</button><div class="nav-foot">FRAMEWISE / STUDIO 2.0</div></nav><div id="topbar"><div class="crumb">Workspace <span> / </span><b id="crumb">Overview</b></div><span class="live">● Local workspace</span></div><div id="toast" role="status"></div><main id="page"></main><div id="studio">
+<header>
+  <strong id="pname">actlabel</strong>
+  <select id="episode"></select>
+  <button id="prev">◀</button><button id="next">▶</button>
+  task <input type="text" id="task" placeholder="episode instruction, e.g. put the red block on the blue square">
+  <select id="status"><option>todo</option><option>in_progress</option><option>done</option></select>
+  <button id="proposals" title="replace with automatic proposals">Use proposals</button>
+  <button id="save" class="primary">Save annotation</button>
+  <span id="who"></span>
+</header>
+<div id="wrap">
+  <section>
+    <div class="studio-label">Primary camera <span>● Frame workspace</span></div><div id="videos"></div>
+    <div id="readout"></div><div id="transport"><button onclick="key(' ')">Play / pause</button><button onclick="key('ArrowLeft',true)">−10</button><button onclick="key('ArrowLeft')">−1</button><button onclick="key('ArrowRight')">+1</button><button onclick="key('ArrowRight',true)">+10</button><button onclick="key(',')">Prev boundary</button><button onclick="key('.')">Next boundary</button><button onclick="key('[')">Mark in</button><button onclick="key(']')">Mark out</button><button onclick="key('b')">Split</button></div>
+    <div class="timeline-title"><strong>Action timeline</strong><span>Click to seek · drag edges to edit</span></div><canvas id="timeline" height="150"></canvas>
+    <div class="timeline-title" style="margin-top:13px"><strong>Action labels</strong><span>Keys 1–9</span></div><div id="palette"></div>
+    <div id="errors"></div>
+    <div id="help">
+      <kbd>Space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> ±1 frame · <kbd>Shift</kbd>+arrows ±10 · <kbd>,</kbd>/<kbd>.</kbd> prev/next boundary ·
+      <kbd>[</kbd> mark in · <kbd>]</kbd> mark out → new segment with the active label · <kbd>1</kbd>–<kbd>9</kbd> choose label (relabels the selected segment) ·
+      <kbd>Del</kbd> delete selected · <kbd>B</kbd> split selected at playhead · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+<kbd>S</kbd> save ·
+      drag a segment edge on the timeline to move a boundary · click to seek.
+    </div>
+  </section>
+  <aside>
+    <div id="side"></div><h3>Annotation inspector</h3><div id="inspector"></div>
+    <table><thead><tr><th>#</th><th>start</th><th>end</th><th>label</th><th>object / instruction</th><th>ok</th><th></th></tr></thead>
+      <tbody id="segs"></tbody></table>
+  </aside>
+</div></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const S = { project:null, episodes:[], ep:null, meta:null, doc:null, label:null, sel:-1, markIn:null,
+            undo:[], dirty:false, frame:0, signals:null, sprite:null, drag:null };
+const params = new URLSearchParams(location.search);
+const api = (p, o) => fetch(p + (p.includes('?') ? '&' : '?') + 'annotator=' + encodeURIComponent(S.project ? S.project.annotator : (params.get('annotator') || '')), o).then(r => r.json());
+
+// ---------- frame-accurate time <-> frame mapping ----------
+// Seek to the middle of a frame interval so rounding never lands on the neighbour.
+const fps = () => S.meta.fps;
+const t2f = (t) => Math.min(S.meta.frames - 1, Math.max(0, Math.floor(t * fps() + 1e-4)));
+const f2t = (f) => (f + 0.5) / fps();
+function main() { return document.querySelector('#videos video.main'); }
+function seek(f) {
+  f = Math.max(0, Math.min(S.meta.frames - 1, Math.round(f)));
+  S.frame = f;
+  for (const v of document.querySelectorAll('video')) v.currentTime = f2t(f);
+  draw(); readout();
+}
+
+// ---------- loading ----------
+async function boot() {
+  S.project = await api('/api/project');
+  $('pname').textContent = S.project.name; $('who').textContent = 'annotator: ' + S.project.annotator;
+  S.label = S.project.labels[0].name;
+  palette();
+  S.episodes = await api('/api/episodes');
+  $('episode').innerHTML = S.episodes.map(e => `<option value="${e.id}">${e.id} (${e.status}, ${e.segments})</option>`).join('');
+  if(S.episodes.length) await openEpisode(params.get('episode') || S.episodes[0].id);
+  await navigate(params.has('episode')?'Studio':'Overview');
+}
+async function openEpisode(id) {
+  if (S.dirty && !confirm('Discard unsaved changes?')) { $('episode').value = S.ep; return; }
+  const r = await api('/api/episodes/' + id);
+  S.ep = id; S.meta = r.meta; S.doc = r.labels; S.sel = -1; S.markIn = null; S.undo = []; setDirty(false);
+  $('episode').value = id; $('task').value = S.doc.task || ''; $('status').value = S.doc.status || 'todo';
+  const cams = S.meta.cameras;
+  $('videos').innerHTML = `<video class="main" muted preload="auto" playsinline src="/media/${id}/${cams[0].proxy}"></video>`;
+  $('side').innerHTML = cams.slice(1).map(c => `<div><div class="cap">${esc(c.name)} camera</div><video muted preload="auto" playsinline src="/media/${id}/${c.proxy}"></video></div>`).join('');
+  const v = main();
+  v.addEventListener('loadedmetadata', () => seek(0), { once: true });
+  const tick = (now, md) => { if (!v.paused) { S.frame = t2f(md.mediaTime); syncSides(); draw(); readout(); } v.requestVideoFrameCallback(tick); };
+  if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(tick);
+  else v.addEventListener('timeupdate', () => { S.frame = t2f(v.currentTime); draw(); readout(); });
+  const sp = cams[0].sprite; S.sprite = new Image(); S.sprite.src = `/media/${id}/${sp.file}`; S.sprite.onload = draw; S.spriteMeta = sp;
+  S.signals = await api(`/api/episodes/${id}/signals`);
+  S.auto = await api(`/api/episodes/${id}/labels/auto`);
+  renderSegs(); draw(); readout();
+}
+function syncSides() {  // keep secondary cameras within half a frame of the main one
+  const m = main(); for (const v of document.querySelectorAll('#side video')) {
+    if (Math.abs(v.currentTime - m.currentTime) > 0.5 / fps()) v.currentTime = m.currentTime;
+    if (m.paused !== v.paused) m.paused ? v.pause() : v.play();
+  }
+}
+
+// ---------- editing ----------
+function push() { S.undo.push(JSON.stringify(S.doc.segments)); if (S.undo.length > 100) S.undo.shift(); setDirty(true); }
+function setDirty(d) { if(d && $('errors').classList.contains('saved')) { $('errors').textContent=''; $('errors').classList.remove('saved'); } S.dirty = d; $('save').classList.toggle('dirty', d); }
+function sortSegs() { S.doc.segments.sort((a, b) => a.start - b.start); }
+function addSegment(a, b) {
+  if (b <= a) [a, b] = [b, a];
+  push();
+  // carve the new range out of existing segments (no overlaps)
+  const out = [];
+  for (const s of S.doc.segments) {
+    if (s.end <= a || s.start >= b) { out.push(s); continue; }
+    if (s.start < a) out.push({ ...s, end: a });
+    if (s.end > b) out.push({ ...s, start: b });
+  }
+  out.push({ start: a, end: b, label: S.label, object: '', instruction: '', success: true, source: 'human' });
+  S.doc.segments = out; sortSegs(); S.sel = S.doc.segments.findIndex(s => s.start === a); renderSegs(); draw();
+}
+function segAt(f) { return S.doc.segments.findIndex(s => s.start <= f && f < s.end); }
+function setLabel(name) {
+  S.label = name; palette();
+  if (S.sel >= 0) { push(); S.doc.segments[S.sel].label = name; S.doc.segments[S.sel].source = 'human'; renderSegs(); draw(); }
+}
+function split() {
+  const i = S.sel >= 0 ? S.sel : segAt(S.frame); if (i < 0) return;
+  const s = S.doc.segments[i]; if (S.frame <= s.start || S.frame >= s.end) return;
+  push(); S.doc.segments.splice(i + 1, 0, { ...s, start: S.frame }); s.end = S.frame; renderSegs(); draw();
+}
+async function save() {
+  S.doc.task = $('task').value; S.doc.status = $('status').value;
+  const r = await api('/api/episodes/' + S.ep + '/labels', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S.doc) });
+  $('errors').classList.remove('saved'); $('errors').textContent = (r.errors || []).join('\n') + (r.saved ? '' : '\nNOT saved: fix the errors or set status to in_progress');
+  if (r.saved) { setDirty(false); $('toast').textContent = ''; $('errors').textContent = (r.errors || []).join('\n') || '✓ Annotation saved successfully.'; $('errors').classList.toggle('saved',!(r.errors||[]).length); }
+}
+
+// ---------- rendering ----------
+function color(name) { const l = S.project.labels.find(x => x.name === name); return l ? l.color : '#777'; }
+function palette() {
+  $('palette').innerHTML = S.project.labels.map(l => `<button type="button" class="chip ${l.name === S.label ? 'on' : ''}" style="background:${l.color}" data-l="${l.name}" title="${l.description || ''}">${l.key || ''} ${l.name}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => setLabel(c.dataset.l));
+}
+function renderSegs() {
+  inspector();
+  const opts = S.project.labels.map(l => `<option>${l.name}</option>`).join('');
+  $('segs').innerHTML = S.doc.segments.map((s, i) => `<tr class="${i === S.sel ? 'sel' : ''}" data-i="${i}">
+    <td>${i}</td><td>${s.start}</td><td>${s.end}</td>
+    <td><select data-k="label" style="border-left:6px solid ${color(s.label)}">${opts}</select></td>
+    <td><input type="text" data-k="object" placeholder="object" value="${(s.object || '').replace(/"/g, '&quot;')}">
+        <input type="text" data-k="instruction" placeholder="instruction" value="${(s.instruction || '').replace(/"/g, '&quot;')}"></td>
+    <td><input type="checkbox" data-k="success" ${s.success !== false ? 'checked' : ''}></td><td><button data-del>✕</button></td></tr>`).join('');
+  $('segs').querySelectorAll('tr').forEach(tr => {
+    const i = +tr.dataset.i, s = S.doc.segments[i];
+    tr.querySelector('select').value = s.label;
+    tr.onclick = (e) => { if (e.target.tagName === 'TD') { S.sel = i; seek(s.start); renderSegs(); } };
+    tr.querySelectorAll('[data-k]').forEach(inp => inp.onchange = () => {
+      push(); const k = inp.dataset.k; s[k] = k === 'success' ? inp.checked : inp.value; if (k === 'label') s.source = 'human'; renderSegs(); draw(); });
+    tr.querySelector('[data-del]').onclick = () => { push(); S.doc.segments.splice(i, 1); S.sel = -1; renderSegs(); draw(); };
+  });
+}
+function readout() {
+  if (!S.meta) return;
+  const i = segAt(S.frame), s = i >= 0 ? S.doc.segments[i] : null;
+  $('readout').innerHTML = `frame <b>${S.frame}</b> / ${S.meta.frames - 1} · t=${(S.frame / fps()).toFixed(3)} s · ${fps().toFixed(3)} fps · ` +
+    `label <b>${s ? s.label : '—'}</b>` + (S.markIn !== null ? ` · mark in @ ${S.markIn}` : '') + ` · active: <b>${S.label}</b>`;
+}
+const TL = { thumbs: 34, segs: 40, sig: 60 };
+function draw() {
+  const c = $('timeline'), g = c.getContext('2d');
+  const W = c.width = c.clientWidth * devicePixelRatio, H = c.height = 150 * devicePixelRatio; g.scale(devicePixelRatio, devicePixelRatio);
+  const w = W / devicePixelRatio, n = S.meta ? S.meta.frames : 1, x = (f) => f / n * w;
+  g.clearRect(0, 0, w, 150);
+  // sprite strip
+  if (S.sprite && S.sprite.complete && S.sprite.naturalWidth && S.spriteMeta) {
+    const sp = S.spriteMeta, k = Math.max(1, Math.floor(w / 60));
+    for (let j = 0; j < k; j++) {
+      const f = Math.floor(j / k * n), idx = Math.min(sp.count - 1, Math.floor(f / sp.every));
+      g.drawImage(S.sprite, (idx % sp.cols) * sp.thumb_w, Math.floor(idx / sp.cols) * sp.thumb_h, sp.thumb_w, sp.thumb_h, j * w / k, 0, w / k - 1, TL.thumbs);
+    }
+  }
+  // segments
+  const y0 = TL.thumbs + 2;
+  S.doc && S.doc.segments.forEach((s, i) => {
+    g.fillStyle = color(s.label); g.fillRect(x(s.start), y0, Math.max(1, x(s.end) - x(s.start)), TL.segs);
+    if (i === S.sel) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(x(s.start) + 1, y0 + 1, x(s.end) - x(s.start) - 2, TL.segs - 2); }
+    if (x(s.end) - x(s.start) > 40) { g.fillStyle = '#000'; g.font = '11px sans-serif'; g.fillText(s.label + (s.source && s.source.startsWith('auto') ? '*' : ''), x(s.start) + 3, y0 + 14); }
+  });
+  // signals: motion energy (grey) + robot channels (normalised)
+  const ys = y0 + TL.segs + 4, hs = TL.sig;
+  const plot = (arr, col, len) => {
+    if (!arr || !arr.length) return; const lo = Math.min(...arr.filter(v => v != null)), hi = Math.max(...arr.filter(v => v != null)) || 1;
+    g.strokeStyle = col; g.lineWidth = 1; g.beginPath();
+    arr.forEach((v, i) => { const px = i / (len || arr.length) * w, py = ys + hs - ((v - lo) / ((hi - lo) || 1)) * hs; i ? g.lineTo(px, py) : g.moveTo(px, py); });
+    g.stroke();
+  };
+  if (S.signals) {
+    plot(S.signals.motion, '#666', n);
+    const pal = ['#ffd54f', '#4dd0e1', '#f06292', '#aed581'], chans = Object.keys(S.signals.signals.channels || {});
+    chans.slice(0, 4).forEach((ch, k) => {
+      const sig = S.signals.signals, len = sig.time_kind === 'seconds' ? (sig.time[sig.time.length - 1] || 1) * fps() : n;
+      plot(sig.channels[ch], pal[k], len); g.fillStyle = pal[k]; g.font = "11px sans-serif"; g.fillText(ch, 4 + k * 70, ys + 11);
+    });
+  }
+  if (S.markIn !== null) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x(Math.min(S.markIn, S.frame)), y0, Math.abs(x(S.frame) - x(S.markIn)), TL.segs); }
+  if(S.auto) for(const a of S.auto.segments){g.save();g.globalAlpha=.65;g.fillStyle=color(a.label);g.fillRect(x(a.start),137,x(a.end)-x(a.start),12);g.restore();g.strokeStyle='#ffffff55';for(let z=x(a.start);z<x(a.end)-5;z+=7){g.beginPath();g.moveTo(z,149);g.lineTo(z+5,137);g.stroke();}}
+  g.strokeStyle = '#ff5252'; g.lineWidth = 2; g.beginPath(); g.moveTo(x(S.frame), 0); g.lineTo(x(S.frame), 150); g.stroke();
+}
+
+// ---------- timeline mouse: seek, select, drag boundaries ----------
+const tlFrame = (e) => { const r = $('timeline').getBoundingClientRect(); return Math.round((e.clientX - r.left) / r.width * S.meta.frames); };
+$('timeline').onmousedown = (e) => {
+  if(!S.meta)return;
+  const f = tlFrame(e), tol = Math.max(2, Math.round(S.meta.frames / 200));
+  const edge = S.doc.segments.findIndex(s => Math.abs(s.end - f) <= tol);
+  if (edge >= 0) { push(); S.drag = edge; return; }
+  S.sel = segAt(f); renderSegs(); seek(f);
+};
+window.onmousemove = (e) => {
+  if (S.drag === null) return;
+  const s = S.doc.segments[S.drag], nxt = S.doc.segments[S.drag + 1], f = tlFrame(e);
+  const lo = s.start + 1, hi = nxt ? nxt.end - 1 : S.meta.frames;
+  const nf = Math.max(lo, Math.min(hi, f));
+  if (nxt && nxt.start === s.end) nxt.start = nf;
+  s.end = nf; seek(nf);
+};
+window.onmouseup = () => { if (S.drag !== null) { S.drag = null; renderSegs(); } };
+
+// ---------- keyboard ----------
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) && e.key !== 'Escape') return;
+  if (!S.meta || $("studio").classList.contains("hidden")) return;
+  const v = main(), step = e.shiftKey ? 10 : 1;
+  const bounds = () => [...new Set(S.doc.segments.flatMap(s => [s.start, s.end]))].sort((a, b) => a - b);
+  if (e.key === ' ') { e.preventDefault(); if (v.paused) { v.play(); syncSides(); } else { v.pause(); seek(t2f(v.currentTime)); syncSides(); } }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); v.pause(); seek(S.frame + step); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); v.pause(); seek(S.frame - step); }
+  else if (e.key === 'Home') seek(0);
+  else if (e.key === 'End') seek(S.meta.frames - 1);
+  else if (e.key === '.') { const b = bounds().find(x => x > S.frame); if (b !== undefined) seek(b); }
+  else if (e.key === ',') { const b = bounds().reverse().find(x => x < S.frame); if (b !== undefined) seek(b); }
+  else if (e.key === '[') { S.markIn = S.frame; readout(); draw(); }
+  else if (e.key === ']') { if (S.markIn !== null) { addSegment(S.markIn, S.frame + 1); S.markIn = null; readout(); } }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { if (S.sel >= 0) { push(); S.doc.segments.splice(S.sel, 1); S.sel = -1; renderSegs(); draw(); } }
+  else if (e.key.toLowerCase() === 'b') split();
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { const u = S.undo.pop(); if (u) { S.doc.segments = JSON.parse(u); renderSegs(); draw(); } }
+  else if (e.key === 'Escape') { S.markIn = null; S.sel = -1; document.activeElement.blur(); renderSegs(); draw(); readout(); }
+  else { const l = S.project.labels.find(x => x.key === e.key); if (l) setLabel(l.name); }
+});
+
+$('save').onclick = save;
+$('episode').onchange = () => openEpisode($('episode').value);
+$('prev').onclick = () => { const i = S.episodes.findIndex(e => e.id === S.ep); if (i > 0) openEpisode(S.episodes[i - 1].id); };
+$('next').onclick = () => { const i = S.episodes.findIndex(e => e.id === S.ep); if (i < S.episodes.length - 1) openEpisode(S.episodes[i + 1].id); };
+$('task').onchange = () => setDirty(true); $('status').onchange = () => setDirty(true);
+$('proposals').onclick = async () => {
+  const p = await fetch(`/api/episodes/${S.ep}/labels/auto`).then(r => r.json());
+  if (!p.segments.length) { alert('No proposals: run `actlabel propose` first.'); return; }
+  push(); S.doc.segments = p.segments; renderSegs(); draw();
+};
+window.onresize = () => { if(S.meta) draw(); };
+window.onbeforeunload = (e) => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } };
+
+const esc = x => String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function key(k,shift=false){document.activeElement.blur();document.dispatchEvent(new KeyboardEvent('keydown',{key:k,shiftKey:shift,bubbles:true}));}
+function inspector(){const a=S.doc?.segments[S.sel];$('inspector').innerHTML=a?`<div class="panel">${esc(a.label)} · ${esc(a.source)}<p>Start / End (exclusive)</p><input id="startF" type="number" value="${a.start}" style="width:45%"> <input id="endF" type="number" value="${a.end}" style="width:45%"><p>${a.end-a.start} frames</p><button id="applyF">Apply boundaries</button></div>`:'<p class="muted">Select a segment or mark in/out.</p>';if(a)$('applyF').onclick=()=>{let x=+$('startF').value,y=+$('endF').value;if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y>S.meta.frames||x>=y||S.doc.segments.some(b=>b!==a&&b.start<y&&b.end>x))return alert('Invalid or overlapping range');push();a.start=x;a.end=y;sortSegs();S.sel=S.doc.segments.indexOf(a);renderSegs();draw();};}
+async function request(path,opts){const r=await fetch(path,opts);const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j;}
+async function navigate(page){$('crumb').textContent=page==='Studio'?'Annotation Studio':page;$('studio').classList.toggle('hidden',page!=='Studio'||!S.meta);$('page').classList.toggle('hidden',page==='Studio'&&!!S.meta);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='Studio')main()?.pause();syncIf();const root=$('page');root.innerHTML=`<div class="page-head"><div><div class="eyebrow">Physical AI / Workspace</div><h1>${esc(({Studio:"Annotation Studio",Proposals:"Action Proposals",Import:"Import Dataset",Agreement:"Agreement Analytics",Export:"Export Center",Shortcuts:"Keyboard Shortcuts"})[page]||page)}</h1><p class="muted">${esc(S.project.name)} · Annotator ${esc(S.project.annotator)}</p></div><button class="primary" id="quickImport">＋ Import dataset</button></div>`;$('quickImport').onclick=()=>navigate('Import');if(page==='Studio'){if(S.meta)draw();if(!S.meta)root.innerHTML+='<div class="panel">Import a video to begin.</div>';return;}
+S.episodes=await api('/api/episodes');const docs=await Promise.all(S.episodes.map(e=>api('/api/episodes/'+encodeURIComponent(e.id))));
+if(page==='Overview'){let n=S.episodes.reduce((a,e)=>a+e.frames,0),counts={};for(const d of docs)for(const a of d.labels.segments)counts[a.label]=(counts[a.label]||0)+a.end-a.start;let total=Object.values(counts).reduce((a,b)=>a+b,0);root.innerHTML+=`<div class="panel hero"><div><div class="eyebrow" style="color:#a9caff">Annotation workspace</div><h2>From recordings to training data.</h2><p>Review episodes, refine action boundaries and export reliable labels.</p></div><button id="resumeStudio">Open annotation studio →</button></div><div class="cards">${Object.entries({'Episodes':docs.length,'Frames':n,'To do':S.episodes.filter(e=>e.status==='todo').length,'In progress':S.episodes.filter(e=>e.status==='in_progress').length,'Done':S.episodes.filter(e=>e.status==='done').length,'Coverage':n?Math.round(total/n*100)+'%':'—'}).map(([k,v],i)=>`<div class="panel stat-card" style="--stat:${['#155eef','#7c3aed','#64748b','#d97706','#0d9488','#0d9488'][i]}"><span class="muted">${k}</span><div class="metric">${v}</div></div>`).join('')}</div><div class="panel"><h3>Label share (frames)</h3>${S.project.labels.map(l=>`<div class="label-row"><strong>${esc(l.name)}</strong><div class="bar"><i style="background:${l.color};width:${total?100*(counts[l.name]||0)/total:0}%"></i></div><span>${counts[l.name]||0} frames</span></div>`).join('')}</div>`;$('resumeStudio').onclick=()=>navigate('Studio');if(!n)root.innerHTML+='<p>Import your first dataset to get started.</p>';}
+if(page==='Episodes'){root.innerHTML+='<input id="filter" placeholder="Search episodes"><div class="cards" id="library"></div>';const show=()=>{$('library').innerHTML=docs.filter(d=>d.meta.id.includes($('filter').value)).map(d=>`<div class="panel episode-card"><img style="width:100%;height:110px;object-fit:cover;object-position:top" src="/media/${encodeURIComponent(d.meta.id)}/${d.meta.cameras[0].sprite.file}"><h3>${esc(d.meta.id)}</h3><p>${d.meta.frames} frames · ${d.meta.fps} fps · ${d.meta.cameras.length} cameras</p><p><span class="status-pill ${esc(d.labels.status)}">${esc(d.labels.status)}</span> · ${d.labels.segments.length} segments</p><button data-ep="${esc(d.meta.id)}">Open studio</button></div>`).join('');root.querySelectorAll('[data-ep]').forEach(b=>b.onclick=async()=>{await openEpisode(b.dataset.ep);navigate('Studio');});};$('filter').oninput=show;show();}
+if(page==='Import'){root.innerHTML+='<div class="panel"><h3>Upload recordings</h3><p>Use ep001__front.mp4, ep001__wrist.mp4 and optional ep001.csv. Use new episode IDs to avoid replacing existing proxies.</p><div class="upload-area"><h3>Choose recording files</h3><p class="muted">MP4, MOV, MKV, AVI and sensor CSV</p><input type="file" id="files" multiple accept="video/*,.csv,.mkv,.avi"></div><button id="upload">Upload and process</button><pre id="progress"></pre></div><div class="panel"><h3>CLI alternative</h3><pre>actlabel ingest PROJECT recordings/\nactlabel propose PROJECT</pre></div>';$('upload').onclick=async()=>{try{$('upload').disabled=true;for(const f of $('files').files){$('progress').textContent='Uploading '+f.name;await request('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});}$('progress').textContent='Building proxies and proposals…';await request('/api/ingest',{method:'POST'});location.reload();}catch(e){$('progress').textContent=e.message;$('upload').disabled=false;}};}
+if(page==='Proposals'){root.innerHTML+='<button id="generate">Generate proposals</button><div class="panel" id="drafts"></div>';$('generate').onclick=async()=>{try{await request('/api/propose',{method:'POST'});if(S.ep)S.auto=await api(`/api/episodes/${S.ep}/labels/auto`);navigate(page);}catch(e){alert(e.message);}};for(const d of docs){const a=await api(`/api/episodes/${d.meta.id}/labels/auto`);const box=document.createElement('div');box.className='proposal-episode';box.innerHTML=`<h3>${esc(d.meta.id)}</h3><p>${a.segments.length} proposals</p><table>${a.segments.map(s=>`<tr><td>${esc(s.label)}</td><td>${s.start} – ${s.end}</td><td>${esc(s.source)}</td></tr>`).join('')}</table><button>Review in studio</button>`;box.querySelector('button').onclick=async()=>{await openEpisode(d.meta.id);navigate('Studio');};$('drafts').append(box);}}
+if(page==='Export'){root.innerHTML+='<div class="panel"><select id="format">'+['json','csv','frames','activitynet','lerobot-subtasks'].map(x=>`<option>${x}</option>`).join('')+'</select> <button id="preview">Preview</button> <button id="download">Download</button><p id="validation"></p><pre id="output"></pre></div>';let result;const get=async()=>{result=await api('/api/export?format='+$('format').value);$('output').textContent=result.text.slice(0,15000);$('validation').textContent=JSON.stringify(result.validation);};$('preview').onclick=get;$('download').onclick=async()=>{await get();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.text]));a.download='framewise.'+({csv:'csv',frames:'jsonl','lerobot-subtasks':'jsonl'}[$('format').value]||'json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};await get();}
+if(page==='Agreement'){root.innerHTML+='<div class="panel"><input id="a" value="'+esc(S.project.annotator)+'"><input id="b" value="auto"><button id="compare">Compare saved annotations</button><div id="scoreCards"></div><pre id="scores"></pre></div>';$('compare').onclick=async()=>{let r=await api('/api/agreement?a='+encodeURIComponent($('a').value)+'&b='+encodeURIComponent($('b').value));$('scores').textContent=Object.keys(r).length?JSON.stringify(r,null,2):'No shared saved episodes.';$('scoreCards').innerHTML=Object.entries(r).map(([ep,m])=>m&&typeof m==='object'?`<div class="proposal-episode"><h3>${esc(ep)}</h3><div class="score-grid">${Object.entries(m).filter(([k,v])=>typeof v==='number').map(([k,v])=>`<div class="score"><span>${esc(k.replaceAll('_',' '))}</span><strong>${esc(Number(v.toFixed(4)))}</strong></div>`).join('')}</div></div>`:'').join('');};}
+if(page==='Shortcuts')root.innerHTML+='<div class="panel">'+$('help').innerHTML+'</div>';}
+function syncIf(){if(main())syncSides();}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page).catch(e=>alert(e.message)));const theme=localStorage.getItem('framewise-theme')||'light';document.body.classList.toggle('dark',theme==='dark');function themeLabel(){$('theme').lastChild.textContent=document.body.classList.contains('dark')?' Light mode':' Dark mode';} $('theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('framewise-theme',document.body.classList.contains('dark')?'dark':'light');themeLabel();};themeLabel();boot().catch(e=>$('toast').textContent=e.message);
+
+</script>
+</body>
+</html>

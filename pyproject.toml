@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actlabel"
+version = "0.1.0"
+description = "Frame-accurate action labelling for robot / physical-AI episodes: proxies, proposals, web UI, exports, agreement"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []   # stdlib only; needs ffmpeg/ffprobe
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+actlabel = "actlabel.cli:main"
+
+[tool.setuptools]
+packages = ["actlabel"]
+
+[tool.setuptools.package-data]
+actlabel = ["ui.html"]
